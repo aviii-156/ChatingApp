@@ -1,26 +1,26 @@
 import { useToast } from "@chakra-ui/toast";
-import axios from "axios";
 import { useEffect, useState } from "react";
 import { getSender, getSenderFull } from "../config/ChatLogics";
 import ChatLoading from "./ChatLoading";
 import { ChatState } from "../Context/ChatProvider";
+import { apiClient, getAuthConfig } from "../config/apiClient";
 
 const MyChats = ({ fetchAgain }) => {
   const [loggedUser, setLoggedUser] = useState();
 
   const { selectedChat, setSelectedChat, user, chats, setChats } = ChatState();
+  const activeUser = user || loggedUser;
 
   const toast = useToast();
 
   const fetchChats = async () => {
-    try {
-      const config = {
-        headers: {
-          Authorization: `Bearer ${user.token}`,
-        },
-      };
+    if (!activeUser?.token) return;
 
-      const { data } = await axios.get("/api/chat", config);
+    try {
+      const { data } = await apiClient.get(
+        "/api/chat",
+        getAuthConfig(activeUser.token)
+      );
       setChats(data);
     } catch (error) {
       toast({
@@ -36,9 +36,12 @@ const MyChats = ({ fetchAgain }) => {
 
   useEffect(() => {
     setLoggedUser(JSON.parse(localStorage.getItem("userInfo")));
+  }, []);
+
+  useEffect(() => {
     fetchChats();
     // eslint-disable-next-line
-  }, [fetchAgain]);
+  }, [fetchAgain, activeUser]);
 
   return (
     <div className="flex flex-col w-full h-full">
