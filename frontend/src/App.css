@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --blue-primary: #1E40AF;
+  --blue-light: #DBEAFE;
+  --blue-lighter: #E8F1FF;
+  --blue-dark: #0F172A;
+  --blue-accent: #00A3E0;
+  --slate-900: #111827;
+}
+
+body {
+  font-family: "Work Sans", sans-serif;
+  font-weight: 400;
+  background: linear-gradient(135deg, #f0f7ff 0%, #e8f1ff 50%, #f8fafc 100%);
+}
+
+.App {
+  min-height: 100vh;
+  display: block;
+  width: 100%;
+  overflow-x: hidden;
+  background-size: cover;
+  background-position: center;
+  color: var(--slate-900);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

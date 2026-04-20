@@ -1,0 +1,7 @@
+.messages {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: none;
+}
