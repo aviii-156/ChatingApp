@@ -1,10 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import { useToast } from "@chakra-ui/toast";
+import { useToast } from "@chakra-ui/react";
 import { BellIcon, ChevronDownIcon } from "@chakra-ui/icons";
-import NotificationBadge from "react-notification-badge";
-import { Effect } from "react-notification-badge";
 
 import { getSender } from "../../config/ChatLogics";
 import { ChatState } from "../../Context/ChatProvider";
@@ -124,10 +122,11 @@ function SideDrawer() {
               className="p-1"
               onClick={() => setShowNotificationMenu(!showNotificationMenu)}
             >
-              <NotificationBadge
-                count={notification.length}
-                effect={Effect.SCALE}
-              />
+              {notification.length > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-[18px] text-center">
+                  {notification.length}
+                </span>
+              )}
               <BellIcon className="h-6 w-6" />
             </button>
             {showNotificationMenu && (

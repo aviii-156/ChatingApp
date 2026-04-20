@@ -1,4 +1,4 @@
-import ScrollableFeed from "react-scrollable-feed";
+import { useEffect, useRef } from "react";
 import {
   isLastMessage,
   isSameSender,
@@ -7,9 +7,14 @@ import { ChatState } from "../Context/ChatProvider";
 
 const ScrollableChat = ({ messages }) => {
   const { user } = ChatState();
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages]);
 
   return (
-    <ScrollableFeed>
+    <div className="h-full overflow-y-auto">
       {messages &&
         messages.map((m, i) => (
           <div
@@ -59,7 +64,8 @@ const ScrollableChat = ({ messages }) => {
             </div>
           </div>
         ))}
-    </ScrollableFeed>
+      <div ref={bottomRef} />
+    </div>
   );
 };
 

@@ -20,7 +20,6 @@ const ChatProvider = ({ children }) => {
     if (!userInfo && isProtectedRoute) {
       navigate("/login");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, navigate]);
 
   return (

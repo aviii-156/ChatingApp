@@ -130,7 +130,7 @@ cd talk-space
 #### Backend Setup
 
 ```bash
-cd backend
+cd Backend
 npm install
 npm start
 ```
@@ -149,11 +149,19 @@ Application runs at:
 http://localhost:3000
 ```
 
+#### Run Full Stack From Project Root
+
+```bash
+npm install
+npm install --prefix frontend
+npm run dev
+```
+
 ---
 
 ## ⚙️ Environment Variables
 
-Create a `.env` file inside the **backend** directory:
+Create a `.env` file inside the **Backend** directory:
 
 ```env
 PORT=5000

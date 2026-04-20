@@ -1,6 +1,6 @@
 import { ViewIcon } from "@chakra-ui/icons";
 import { useEffect, useState } from "react";
-import { useToast } from "@chakra-ui/toast";
+import { useToast } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 import { ChatState } from "../../Context/ChatProvider";
 import { apiClient, getAuthConfig } from "../../config/apiClient";

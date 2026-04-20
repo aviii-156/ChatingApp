@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useToast } from "@chakra-ui/toast";
+import { useToast } from "@chakra-ui/react";
 import { ChatState } from "../../Context/ChatProvider";
 import MyChats from "../MyChats";
 import {
@@ -11,8 +11,6 @@ import {
 import { useNavigate } from "react-router-dom";
 import ProfileModal from "./ProfileModal";
 import GroupChatModal from "./GroupChatModal";
-import NotificationBadge from "react-notification-badge";
-import { Effect } from "react-notification-badge";
 import { getSender } from "../../config/ChatLogics";
 import { apiClient, getAuthConfig } from "../../config/apiClient";
 import ChatLoading from "../ChatLoading";
@@ -169,10 +167,11 @@ const Sidebar = ({ fetchAgain, width = 320, isMobile = false }) => {
                 className="p-2 rounded-xl hover:bg-blue-50 transition-colors"
               >
                 <BellIcon fontSize="lg" color="gray.700" />
-                <NotificationBadge
-                  count={notification.length}
-                  effect={Effect.SCALE}
-                />
+                {notification.length > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold leading-[18px] text-center">
+                    {notification.length}
+                  </span>
+                )}
               </button>
               {showNotificationMenu && (
                 <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl z-20 border border-[#d8e4f3]">
